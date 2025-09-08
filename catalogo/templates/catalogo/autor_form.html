@@ -1,0 +1,12 @@
+{% extends "catalogo/base.html" %}
+
+{% block content %}
+
+<form method="POST">
+    {% csrf_token %}
+    {{form.as_p}}    
+    <button>Guardar</button>
+    <a href="{% url 'categoria-list' %}">Cancelar</a>
+</form>
+
+{% endblock content %}

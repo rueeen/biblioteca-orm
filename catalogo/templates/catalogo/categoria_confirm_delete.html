@@ -1,0 +1,10 @@
+{% extends "catalogo/base.html" %} {% block content %}
+
+<p>Esta seguro que desea eliminar la categoria {{categoria}}</p>
+<form method="POST">
+  {% csrf_token %}
+  <button>Eliminar</button>
+  <a href="{% url 'categoria-list' %}">Volver</a>
+</form>
+
+{% endblock content %}

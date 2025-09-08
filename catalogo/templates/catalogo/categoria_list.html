@@ -1,0 +1,33 @@
+{% extends "catalogo/base.html" %} {% block content %}
+
+<a href="{% url 'categoria-create' %}">Crear</a>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Descripcion</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c in categorias %}
+    <tr>
+      <td>{{c.id}}</td>
+      <td>{{c.nombre}}</td>
+      <td>{{c.descripcion}}</td>
+      <td>
+        <a href="{% url 'categoria-delete' c.id %}">Eliminar</a>
+        <a href="{% url 'categoria-update' c.id %}">Actualizar</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td>No hay datos</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock content %}
