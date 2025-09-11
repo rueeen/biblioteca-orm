@@ -3,19 +3,67 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Boostrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <!-- Bootstrap icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+    <!-- Notyf -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css" />
     <title>Site</title>
   </head>
   <body>
     <header>
-      <nav>
-        <a href="{% url 'categoria-list' %}">Categorias</a>
-        <a href="#">Editorial</a>
-        <a href="{% url 'autor-list' %}">Autor</a>
+      <nav class="navbar navbar-expand-lg container">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">Navbar</a>
+          <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'categoria-list' %}">Categorias</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">Editorial</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'autor-list' %}">Autor</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'libro-list' %}">Libro</a>
+              </li>
+            </ul>
+          </div>
+        </div>
       </nav>
     </header>
 
-    <main>
-        {% block content %}{% endblock content %}
+    <main class="container">
+      {% block content %}
+
+      {% endblock %}
     </main>
+
+    <!-- Notyf -->
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script>
+      {% if messages %}
+        const notyf = new Notyf({
+          duration: 3000,
+          position: { x: "center", y: "top" }
+        });
+
+        {% for message in messages %}
+          {% if message.tags == 'success' %}
+            notyf.success("{{message|escapejs}}")
+          {% elif message.tags == 'error' %}
+            notyf.error("{{ message|escapejs }}");
+          {% elif message.tags == 'warning' %}
+            notyf.open({ type: 'warning', message: "{{ message|escapejs }}" });
+          {% else %}
+            notyf.open({ type: 'info', message: "{{ message|escapejs }}" });
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    </script>
   </body>
 </html>

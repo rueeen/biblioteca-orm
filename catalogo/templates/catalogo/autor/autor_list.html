@@ -1,0 +1,29 @@
+{% extends "catalogo/base.html" %}
+
+{% block content %}
+
+<a href="{% url 'autor-create' %}">Crear</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre completo</th>
+            <th>Nacionalidad</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in autores %}
+        <tr>
+            <td>{{a.nombre}} {{a.apellido}}</td>
+            <td>{{a.nacionalidad}}</td>
+            <td></td>
+        </tr>
+        {% empty %}
+        <tr><h3>No hay autores</h3></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock content %}

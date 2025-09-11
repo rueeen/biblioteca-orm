@@ -1,5 +1,5 @@
 from django import forms
-from .models import Categoria, Editorial, Autor
+from .models import Categoria, Editorial, Autor, Libro
 
 class CategoriaForm(forms.ModelForm):
     class Meta:
@@ -15,3 +15,8 @@ class AutorForm(forms.ModelForm):
     class Meta:
         model = Autor
         fields = '__all__'
+        
+class LibroForm(forms.ModelForm):
+    class Meta:
+        model = Libro
+        fields = ['titulo', 'descripcion', 'portada', 'publicacion', 'autor', 'editorial', 'categoria'] 

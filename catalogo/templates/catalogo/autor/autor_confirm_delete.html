@@ -1,0 +1,10 @@
+{% extends "catalogo/base.html" %} {% block content %}
+
+<p>Esta seguro que desea eliminar el autor {{autor}}</p>
+<form method="POST">
+  {% csrf_token %}
+  <button class="btn btn-danger">Eliminar</button>
+  <a class="btn btn-dark" href="{% url 'categoria-list' %}">Volver</a>
+</form>
+
+{% endblock content %}

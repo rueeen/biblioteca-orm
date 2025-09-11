@@ -6,7 +6,7 @@
     {% csrf_token %}
     {{form.as_p}}    
     <button>Guardar</button>
-    <a href="{% url 'categoria-list' %}">Cancelar</a>
+    <a class="btn btn-dark" href="{% url 'categoria-list' %}">Cancelar</a>
 </form>
 
 {% endblock content %}

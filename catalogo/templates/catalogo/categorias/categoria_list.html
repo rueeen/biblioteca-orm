@@ -1,8 +1,8 @@
 {% extends "catalogo/base.html" %} {% block content %}
 
-<a href="{% url 'categoria-create' %}">Crear</a>
+<a class="btn btn-success" href="{% url 'categoria-create' %}">Crear</a>
 
-<table>
+<table class="table">
   <thead>
     <tr>
       <th>ID</th>
@@ -18,7 +18,7 @@
       <td>{{c.nombre}}</td>
       <td>{{c.descripcion}}</td>
       <td>
-        <a href="{% url 'categoria-delete' c.id %}">Eliminar</a>
+        <a class="btn btn-danger" href="{% url 'categoria-delete' c.id %}"><i class="bi bi-trash3"></i></a>
         <a href="{% url 'categoria-update' c.id %}">Actualizar</a>
       </td>
     </tr>
