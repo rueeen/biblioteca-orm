@@ -4,7 +4,7 @@
 
 <a href="{% url 'autor-create' %}">Crear</a>
 
-<table class="table">
+<table class="table" id="tablaAutores">
     <thead>
         <tr>
             <th>ID</th>
@@ -25,5 +25,20 @@
         {% endfor %}
     </tbody>
 </table>
-
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+      let tabla = document.querySelector('#tablaAutores')
+      new DataTable(tabla, {
+        searchable: true,
+        fixedHeight: true,
+        perPage: 5,
+        labels: {
+          placeholder: 'Buscar...',
+          perPage: '{select} registros por página',
+          noRows: 'No se encontraron autores',
+          info: 'Mostrando {start} a {end} de {rows} autores'
+        }
+      })
+    })
+  </script>
 {% endblock content %}
