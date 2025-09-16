@@ -14,25 +14,55 @@
 
     <title>Site</title>
   </head>
+
   <body>
     <header>
       <nav class="navbar navbar-expand-lg container">
         <div class="container-fluid">
-          <a class="navbar-brand" href="#">Navbar</a>
+          <a class="navbar-brand" href="#"><i class="bi bi-book"></i></a>
           <div class="collapse navbar-collapse">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-              <li class="nav-item">
-                <a class="nav-link" href="{% url 'categoria-list' %}">Categorias</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#">Editorial</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="{% url 'autor-list' %}">Autor</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="{% url 'libro-list' %}">Libro</a>
-              </li>
+            <!-- Menú principal -->
+            {% if user.is_authenticated %}
+              <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'categoria-list' %}">Categorias</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#">Editorial</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'autor-list' %}">Autor</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'libro-list' %}">Libro</a>
+                </li>
+              </ul>
+            {% endif %}
+
+            <!-- Menú de autenticación a la derecha -->
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+              {% if user.is_authenticated %}
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'mis-prestamos' %}">Mis Préstamos</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'logout' %}">Cerrar sesión</a>
+                </li>
+              {% else %}
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'login' %}">Iniciar sesión</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'register' %}">Registrarse</a>
+                </li>
+              {% endif %}
+
+              <!-- Opciones de préstamos -->
+              {% if user.perfilusuario.es_bibliotecario %}
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'prestamos-list' %}">Gestionar Préstamos</a>
+                </li>
+              {% endif %}
             </ul>
           </div>
         </div>
@@ -51,24 +81,24 @@
     <!-- Vanilla Datatable -->
     <script src="https://cdn.jsdelivr.net/npm/vanilla-datatables@latest/dist/vanilla-dataTables.min.js"></script>
     <script>
-      {% if messages %}
-        const notyf = new Notyf({
-          duration: 3000,
-          position: { x: "center", y: "top" }
-        });
+    {% if messages %}
+      const notyf = new Notyf({
+        duration: 3000,
+        position: { x: "center", y: "top" }
+      });
 
-        {% for message in messages %}
-          {% if message.tags == 'success' %}
-            notyf.success("{{message|escapejs}}")
-          {% elif message.tags == 'error' %}
-            notyf.error("{{ message|escapejs }}");
-          {% elif message.tags == 'warning' %}
-            notyf.open({ type: 'warning', message: "{{ message|escapejs }}" });
-          {% else %}
-            notyf.open({ type: 'info', message: "{{ message|escapejs }}" });
-          {% endif %}
-        {% endfor %}
-      {% endif %}
-    </script>
+      {% for message in messages %}
+        {% if message.tags == 'success' %}
+          notyf.success("{{message|escapejs}}")
+        {% elif message.tags == 'error' %}
+          notyf.error("{{ message|escapejs }}");
+        {% elif message.tags == 'warning' %}
+          notyf.open({ type: 'warning', message: "{{ message|escapejs }}" });
+        {% else %}
+          notyf.open({ type: 'info', message: "{{ message|escapejs }}" });
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  </script>
   </body>
 </html>

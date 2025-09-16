@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'catalogo',
     "crispy_forms",
     "crispy_bootstrap5",
+    'registration'
 ]
 
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
@@ -55,6 +56,10 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "categoria-list"
+LOGOUT_REDIRECT_URL = "login"
 
 ROOT_URLCONF = 'gestion_libreria.urls'
 

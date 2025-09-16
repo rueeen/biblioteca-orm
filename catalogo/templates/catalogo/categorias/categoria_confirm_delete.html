@@ -3,7 +3,7 @@
 <p>Esta seguro que desea eliminar la categoria {{categoria}}</p>
 <form method="POST">
   {% csrf_token %}
-  <button class="btn btn-dark">Eliminar</button>
+  <button class="btn btn-danger">Eliminar</button>
   <a class="btn btn-dark" href="{% url 'categoria-list' %}">Volver</a>
 </form>
 

@@ -1,27 +1,40 @@
 {% extends 'catalogo/base.html' %}
 
 {% block content %}
-  <a href="{% url 'libro-create' %}">Crear libro</a>
+  <a class="btn btn-success" href="{% url 'libro-create' %}">Crear libro</a>
 
-  <div class="d-flex">
-    {% for l in libros %}
-      <div class="card m-2" style="width: 18rem;">
-        <img src="{{ l.portada.url }}" class="card-img-top" alt="Portada de libro {{ l.titulo }}" />
-        <div class="card-body">
-          <h5 class="card-title">{{ l.titulo }}</h5>
-          <p class="card-text">{{ l.descripcion }}</p>
-          <p class="card-text">Publicado el: {{ l.publicacion }}</p>
-          <p class="card-text">Autor: {{ l.autor }}</p>
-          <p class="card-text">
-            Categorias:{% for c in l.categoria.all %}
-              <li>{{ c.nombre }}</li>
-            {% endfor %}
-          </p>
-          <a href="#" class="btn btn-primary">Go somewhere</a>
+  <div class="container mt-4">
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      {% for libro in libros %}
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <img src="{{ libro.portada.url }}" class="card-img-top" alt="{{ libro.titulo }}" style="height: 450px; object-fit: cover;" />
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">{{ libro.titulo }}</h5>
+              <p class="card-text text-muted">{{ libro.descripcion|truncatewords:15 }}</p>
+              <ul class="list-unstyled mb-3">
+                <li>
+                  <strong>Publicado:</strong> {{ libro.publicacion }}
+                </li>
+                <li>
+                  <strong>Autor:</strong> {{ libro.autor }}
+                </li>
+                <li>
+                  <strong>Categorías:</strong>
+                  {% for cat in libro.categoria.all %}
+                    <span class="badge bg-secondary">{{ cat.nombre }}</span>
+                  {% empty %}
+                    <span class="text-muted">Sin categoría</span>
+                  {% endfor %}
+                </li>
+              </ul>
+              <div class="mt-auto">
+                <a href="#" class="btn btn-primary w-100">Ver detalle</a>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    {% empty %}
-      <h2>No hay libros</h2>
-    {% endfor %}
+      {% endfor %}
+    </div>
   </div>
 {% endblock %}
